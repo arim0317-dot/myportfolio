@@ -59,7 +59,22 @@ a{color:inherit}
 .split>.r{min-width:0}
 .top-label{padding:0 0 22px calc(26% + 36px)}
 section{scroll-margin-top:90px}
-.about{padding-top:100px}
+.pd.page{background:var(--bg);color:var(--fg)}
+.page>section{padding-top:110px;margin:0}
+.pd.page .close{background:var(--pill);color:var(--pillfg)}
+.menu button{background:none;border:0;color:#fff;font:inherit;font-size:16px;text-align:left;padding:12px 14px;border-radius:14px;cursor:pointer}
+.menu button:hover{background:#222}
+.fl{background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0}
+.hero-intro{position:absolute;left:32px;bottom:40px;max-width:420px}
+.eyebrow{font-size:13px;color:var(--mid);letter-spacing:.04em;margin-bottom:12px}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;letter-spacing:-.02em}
+.hero-btns{display:flex;gap:10px;margin-top:22px}
+.btn.line{background:none;color:var(--fg);border:1px solid var(--line)}
+.facts{position:absolute;right:32px;bottom:40px;display:flex;gap:36px;text-align:right}
+.facts dt{font-size:13px;color:var(--mid);margin-bottom:6px}
+.facts dd{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.cue{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font-size:13px;color:var(--mid);text-decoration:none;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
 .about .l{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .about .l h2{font-size:clamp(28px,3vw,40px)}
 .rows div{border-bottom:1px solid var(--line);padding:26px 36px;font-size:clamp(20px,2.2vw,32px);color:var(--light);transition:color .35s}
@@ -129,7 +144,7 @@ html:has(.pd[open]){overflow:hidden}
 .todo{color:#fff;opacity:.55;border-bottom:1px dashed currentColor}
 
 /* faq */
-.faq{margin-top:160px}
+.faq{padding-bottom:80px}
 .faq .r{padding:48px 36px 0}
 .faq h2{font-size:clamp(26px,3vw,40px);margin-bottom:40px}
 details{border-top:1px solid var(--line)}
@@ -158,6 +173,8 @@ canvas{display:block;width:100%;height:520px}
 @media (max-width:820px){
   .nav{inset:14px 14px auto}.mark{width:46px;height:46px}.center .pct{display:none}
   .tags{display:none}
+  .hero{display:flex;flex-direction:column;gap:36px;padding-bottom:60px}
+  .hero-intro,.facts{position:static;align-self:stretch}.facts{justify-content:space-between;text-align:left;gap:16px;flex-wrap:wrap}.cue{display:none}
   .split{grid-template-columns:1fr}.split>.l{border-right:0;border-bottom:1px solid var(--line);padding:32px 20px}
   .top-label{padding-left:20px}.rows div{padding:30px 20px}
   .folders{grid-template-columns:1fr;padding:0 20px}.fbody{padding:22px}
@@ -178,7 +195,7 @@ canvas{display:block;width:100%;height:520px}
     </button>
     <span class="pct" id="pct" aria-hidden="true">0%</span>
     <nav class="menu" id="menu">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#qa">Q&amp;A</a><a href="#contact">Contact</a>
+      <button data-open="aboutDlg">About</button><a href="#projects">Projects</a><button data-open="qaDlg">Q&amp;A</button><a href="#contact">Contact</a>
     </nav>
   </div>
   <div class="contact">
@@ -197,14 +214,30 @@ canvas{display:block;width:100%;height:520px}
     <div class="core"><h1>신아림</h1><p>Frontend + Backend Developer</p></div>
   </div>
   <div class="tags" aria-hidden="true"><ul id="tags"></ul></div>
+  <div class="hero-intro">
+    <p class="eyebrow">Portfolio 2026</p>
+    <p class="lead">화면과 그 뒤의 쿼리를 함께 만들고,<br>테스트로 확인하는 신입 개발자입니다.</p>
+    <div class="hero-btns">
+      <button class="btn" data-open="aboutDlg">About</button>
+      <button class="btn line" data-open="qaDlg">Q&amp;A</button>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Projects</dt><dd>3</dd></div>
+    <div><dt>Period</dt><dd>2026.08 – 2026.12</dd></div>
+    <div><dt>Stack</dt><dd>Next.js · Spring · SQL</dd></div>
+  </dl>
+  <a class="cue" href="#projects">Scroll <span aria-hidden="true">↓</span></a>
 </section>
 
-<section class="about" id="about">
+<dialog class="pd page" id="aboutDlg" aria-label="About">
+<button class="close" data-close>닫기 <span aria-hidden="true">✕</span></button>
+<section class="about">
   <p class="label top-label">About</p>
   <div class="split">
     <div class="l">
       <h2 class="big">저는</h2>
-      <a class="btn" href="#projects" style="align-self:flex-start">프로젝트 보기</a>
+      <a class="btn" href="#projects" data-close style="align-self:flex-start">프로젝트 보기</a>
     </div>
     <div class="r rows" id="rows">
       <div class="big">쿼리를 한 번으로 모으고<small>돌아올개 CRM · 일정마다 돌던 서브쿼리를 조인 한 번으로</small></div>
@@ -221,6 +254,7 @@ canvas{display:block;width:100%;height:520px}
     <div class="r"><div class="track" id="track"></div></div>
   </div>
 </section>
+</dialog>
 
 <section id="projects">
   <div class="projects-head">
@@ -410,7 +444,11 @@ canvas{display:block;width:100%;height:520px}
   </dialog>
 </section>
 
-<section class="faq" id="qa">
+</main>
+
+<dialog class="pd page" id="qaDlg" aria-label="Q&amp;A">
+<button class="close" data-close>닫기 <span aria-hidden="true">✕</span></button>
+<section class="faq">
   <div class="split">
     <div class="l"><p class="label">Q&amp;A</p></div>
     <div class="r">
@@ -423,14 +461,14 @@ canvas{display:block;width:100%;height:520px}
     </div>
   </div>
 </section>
-</main>
+</dialog>
 
 <footer id="contact">
   <div class="fh">
     <h2 class="big"><span class="mark" style="width:60px;height:60px;font-size:20px;border-radius:16px">AR</span>신아림</h2>
     <div class="fcols">
-      <a href="#about">About</a><a href="#projects">Projects</a>
-      <a href="#qa">Q&amp;A</a><span></span>
+      <button class="fl" data-open="aboutDlg">About</button><a href="#projects">Projects</a>
+      <button class="fl" data-open="qaDlg">Q&amp;A</button><span></span>
       <span style="height:30px"></span><span></span>
       <a class="s" href="mailto:arim0317@naver.com">arim0317@naver.com</a>
       <a class="s" href="https://github.com/arim0317-dot" target="_blank" rel="noopener">GitHub</a>
@@ -469,10 +507,11 @@ cb.onclick = e => { e.stopPropagation(); cb.setAttribute('aria-expanded', pop.cl
 document.addEventListener('click', e => { if (!pop.contains(e.target)) { pop.classList.remove('open'); cb.setAttribute('aria-expanded', false); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { pop.classList.remove('open'); cb.setAttribute('aria-expanded', false); } });
 
-// project folders open a full-screen dialog (Esc closes natively)
+// About, Q&A and project folders open a full-screen dialog (Esc closes natively)
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
-  const d = document.getElementById(b.dataset.open); d.showModal(); d.scrollTop = 0;
+  const d = document.getElementById(b.dataset.open); d.showModal(); d.scrollTop = 0; onScroll();
 });
+$('#aboutDlg').addEventListener('scroll', onScroll, {passive:true});
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 // theme
