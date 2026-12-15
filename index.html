@@ -72,7 +72,24 @@ section{scroll-margin-top:90px}
 .projects-head{padding:160px 32px 60px}
 .projects-head h2{font-size:clamp(44px,6.4vw,100px);max-width:1200px}
 .projects-head h2 em{font-style:normal;color:var(--mid)}
-.proj{color:#fff;padding:28px 32px 120px;min-height:100vh}
+.folders{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 32px}
+.folder{position:relative;aspect-ratio:5/4;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:#fff;font:inherit}
+.folder::before{content:"";position:absolute;top:0;left:0;width:44%;height:16%;border-radius:20px 20px 0 0;background:var(--t)}
+.sheet{position:absolute;left:7%;right:7%;top:9%;height:50%;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fbody{position:absolute;inset:11% 0 0;border-radius:0 26px 26px 26px;background:var(--g);padding:28px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fn{font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.8;align-self:flex-end}
+.fbody b{display:block;font-size:clamp(26px,2.4vw,38px);font-weight:600;letter-spacing:-.035em}
+.fbody small{display:block;margin-top:8px;font-size:15px;opacity:.85}
+.folder:hover .sheet,.folder:focus-visible .sheet{transform:translateY(-14%)}
+.folder:hover .fbody,.folder:focus-visible .fbody{transform:translateY(3%)}
+.folder:focus-visible{outline:3px solid var(--fg);outline-offset:6px;border-radius:26px}
+.pd{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;overflow:auto}
+.pd::backdrop{background:rgba(0,0,0,.5)}
+.pd[open]{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+html:has(.pd[open]){overflow:hidden}
+.close{position:sticky;top:20px;float:right;margin:20px 24px -72px 0;z-index:2;height:48px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#0a0a0a;font:inherit;font-size:15px;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.proj{color:#fff;padding:28px 32px 120px;min-height:100%}
 .p1{background:linear-gradient(180deg,#6ea2cf,#93978a 45%,#d87b2f)}
 .p2{background:linear-gradient(180deg,#5a5ff0,#8f74a8 45%,#dc7a33)}
 .p3{background:linear-gradient(180deg,#2f8a78,#8fa080 45%,#e0954f)}
@@ -140,6 +157,7 @@ canvas{display:block;width:100%;height:520px}
   .tags{display:none}.headline{left:20px;bottom:30px}.copy{display:none}
   .split{grid-template-columns:1fr}.split>.l{border-right:0;border-bottom:1px solid var(--line);padding:32px 20px}
   .top-label{padding-left:20px}.rows div{padding:30px 20px}
+  .folders{grid-template-columns:1fr;padding:0 20px}.fbody{padding:22px}
   .feat,.solve,.kv{grid-template-columns:1fr}.feat div{border-right:0;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:28px}
   .proj{padding:24px 18px 80px}.panel{padding:20px;border-radius:24px}.faq .r{padding:32px 20px 0}
   details p{padding-right:0}canvas{height:320px}
@@ -182,9 +200,9 @@ canvas{display:block;width:100%;height:520px}
       <a class="btn" href="#projects" style="align-self:flex-start">프로젝트 보기</a>
     </div>
     <div class="r rows" id="rows">
-      <div class="big">쿼리를 한 번으로 모으고<small>돌아올개 · 일정마다 돌던 서브쿼리를 조인 한 번으로</small></div>
-      <div class="big">캐시가 옛 값을 못 덮게 하고<small>머니비틀 · 커밋 뒤에만 올라가는 버전으로 카테고리 캐시 관리</small></div>
-      <div class="big">에러 원인을 나눠 보여주고<small>슈티 · "권한 없음"과 "테이블 없음"을 다른 메시지로</small></div>
+      <div class="big">쿼리를 한 번으로 모으고<small>돌아올개 CRM · 일정마다 돌던 서브쿼리를 조인 한 번으로</small></div>
+      <div class="big">캐시가 옛 값을 못 덮게 하고<small>Money Beetle · 커밋 뒤에만 올라가는 버전으로 카테고리 캐시 관리</small></div>
+      <div class="big">에러 원인을 나눠 보여주고<small>ShooT · "권한 없음"과 "테이블 없음"을 다른 메시지로</small></div>
       <div class="big">문서와 코드를 맞춥니다<small>API·DB 설계와 정책 문서를 구현에 맞춰 고친 커밋들</small></div>
     </div>
   </div>
@@ -203,10 +221,26 @@ canvas{display:block;width:100%;height:520px}
     <h2 class="big">세 개의 프로젝트,<em>세 번의 문제해결.</em></h2>
   </div>
 
-  <!-- 01 돌아올개 -->
+  <div class="folders">
+    <button class="folder" data-open="d1" style="--g:linear-gradient(160deg,#6ea2cf,#d87b2f);--t:#6ea2cf">
+      <span class="sheet"></span>
+      <span class="fbody"><span class="fn">01</span><span><b>돌아올개 CRM</b><small>동물병원 재방문 관리 CRM · 풀스택</small></span></span>
+    </button>
+    <button class="folder" data-open="d2" style="--g:linear-gradient(160deg,#5a5ff0,#dc7a33);--t:#5a5ff0">
+      <span class="sheet"></span>
+      <span class="fbody"><span class="fn">02</span><span><b>Money Beetle</b><small>금융 학습 플랫폼 · 백엔드(DBA ①) · 강사 화면</small></span></span>
+    </button>
+    <button class="folder" data-open="d3" style="--g:linear-gradient(160deg,#2f8a78,#e0954f);--t:#2f8a78">
+      <span class="sheet"></span>
+      <span class="fbody"><span class="fn">03</span><span><b>ShooT</b><small>그룹 공유 가계부 · PM · 프론트엔드</small></span></span>
+    </button>
+  </div>
+
+  <dialog class="pd" id="d1" aria-label="돌아올개 CRM">
+  <button class="close" data-close>닫기 <span aria-hidden="true">✕</span></button>
   <article class="proj p1">
     <p class="mono">(DG)</p>
-    <div class="ph"><h2 class="big">돌아올개</h2><p class="n">01</p></div>
+    <div class="ph"><h2 class="big">돌아올개 CRM</h2><p class="n">01</p></div>
     <div class="feat"><div>재방문율 추이 · 예약 지표 대시보드</div><div>노쇼 반복 경고 · 예약 전날 안내 문자</div></div>
     <p class="intro">동물병원 재방문 관리 CRM.<br><span>예정일이 지난 아이를 찾아 연락하고,<br>다시 오게 만드는 일을 돕습니다.</span></p>
     <div class="links"><a class="btn white" href="https://github.com/DaDaYikSun/CRM" target="_blank" rel="noopener">GitHub</a></div>
@@ -252,11 +286,13 @@ canvas{display:block;width:100%;height:520px}
       <div class="box" style="margin-top:18px"><h4>시사점</h4><p>쿼리 모양을 바꿀 때는 이전 쿼리와 결과를 통째로 비교하는 테스트를 먼저 둔다. 그래야 성능을 고치다 규칙을 깨지 않는다.</p></div>
     </div>
   </article>
+  </dialog>
 
-  <!-- 02 머니비틀 -->
+  <dialog class="pd" id="d2" aria-label="Money Beetle">
+  <button class="close" data-close>닫기 <span aria-hidden="true">✕</span></button>
   <article class="proj p2">
     <p class="mono">(MB)</p>
-    <div class="ph"><h2 class="big">머니비틀</h2><p class="n">02</p></div>
+    <div class="ph"><h2 class="big">Money Beetle</h2><p class="n">02</p></div>
     <div class="feat"><div>강의 · 퀴즈 · 오답노트 백엔드 (DBA ①)</div><div>강사 대시보드 · 강의 관리 화면</div></div>
     <p class="intro">금융 학습 플랫폼.<br><span>강의와 퀴즈, 모의 청약으로<br>부동산·청약을 배웁니다.</span></p>
     <div class="links"><a class="btn white" href="https://github.com/bukkeu/my-home-finish" target="_blank" rel="noopener">GitHub</a></div>
@@ -307,11 +343,13 @@ canvas{display:block;width:100%;height:520px}
       <div class="box" style="margin-top:18px"><h4>시사점</h4><p>서버 한 대의 메모리 캐시라 버전 번호 하나로 충분했다. 서버가 여러 대가 되면 버전을 공유 저장소(예: Redis)로 옮겨야 한다.</p></div>
     </div>
   </article>
+  </dialog>
 
-  <!-- 03 슈티 -->
+  <dialog class="pd" id="d3" aria-label="ShooT">
+  <button class="close" data-close>닫기 <span aria-hidden="true">✕</span></button>
   <article class="proj p3">
     <p class="mono">(ST)</p>
-    <div class="ph"><h2 class="big">슈티 ShooT</h2><p class="n">03</p></div>
+    <div class="ph"><h2 class="big">ShooT</h2><p class="n">03</p></div>
     <div class="feat"><div>PM · 기획 문서와 구현 상태 맞추기</div><div>월별 목표 · 정기 지출 · 그룹 예산 · 비밀번호 찾기</div></div>
     <p class="intro">그룹 공유 가계부.<br><span>영수증은 사진 한 장으로 기록하고,<br>아낀 만큼 저금통 펫이 자랍니다.</span></p>
     <div class="links">
@@ -362,6 +400,7 @@ canvas{display:block;width:100%;height:520px}
       <div class="box" style="margin-top:18px"><h4>시사점</h4><p>에러 메시지를 하나로 뭉치면 사용자도 개발자도 원인을 잃는다. 실패 경로도 기능의 일부로 설계해야 한다.</p></div>
     </div>
   </article>
+  </dialog>
 </section>
 
 <section class="faq" id="qa">
@@ -369,9 +408,9 @@ canvas{display:block;width:100%;height:520px}
     <div class="l"><p class="label">Q&amp;A</p></div>
     <div class="r">
       <h2 class="big">짧게 묻고,<br>직접 답했습니다.</h2>
-      <details><summary>프론트엔드와 백엔드 중 무엇을 했나요?</summary><p>둘 다 했습니다. 돌아올개에서는 대시보드 화면(Next.js)과 그 뒤의 집계 SQL(Spring · MySQL)을, 머니비틀에서는 강의·퀴즈 DB와 캐시, 강사 화면을, 슈티에서는 PM을 맡으면서 Next.js · Supabase 기능을 만들었습니다.</p></details>
-      <details><summary>AI 도구는 어떻게 썼나요?</summary><p>Claude Code로 초안을 만들고, 테스트를 통과한 것만 반영했습니다. 머니비틀과 돌아올개에서는 CodeRabbit 리뷰를 받아 고쳤고, AI가 함께 쓴 커밋에는 공동 작성자를 남겼습니다.</p></details>
-      <details><summary>PM으로서 무엇을 했나요?</summary><p>슈티에서 기획 문서를 구현 상태에 맞게 갱신하고, "방장"과 "그룹장"처럼 섞여 쓰이던 용어를 하나로 맞췄습니다. 직접 기능도 만들면서 일정 안에 MVP를 끝냈습니다.</p></details>
+      <details><summary>프론트엔드와 백엔드 중 무엇을 했나요?</summary><p>둘 다 했습니다. 돌아올개에서는 대시보드 화면(Next.js)과 그 뒤의 집계 SQL(Spring · MySQL)을, Money Beetle에서는 강의·퀴즈 DB와 캐시, 강사 화면을, ShooT에서는 PM을 맡으면서 Next.js · Supabase 기능을 만들었습니다.</p></details>
+      <details><summary>AI 도구는 어떻게 썼나요?</summary><p>Claude Code로 초안을 만들고, 테스트를 통과한 것만 반영했습니다. Money Beetle과 돌아올개에서는 CodeRabbit 리뷰를 받아 고쳤고, AI가 함께 쓴 커밋에는 공동 작성자를 남겼습니다.</p></details>
+      <details><summary>PM으로서 무엇을 했나요?</summary><p>ShooT에서 기획 문서를 구현 상태에 맞게 갱신하고, "방장"과 "그룹장"처럼 섞여 쓰이던 용어를 하나로 맞췄습니다. 직접 기능도 만들면서 일정 안에 MVP를 끝냈습니다.</p></details>
       <details><summary>학력과 교육 과정은?</summary><p class="blank">[0000.00 OO대학교 OO학과] · [교육 과정명, 기간]</p></details>
       <details><summary>자격증과 수상은?</summary><p class="blank">[0000.00 자격증명] · [대회명, 수상 내역]</p></details>
     </div>
@@ -417,6 +456,12 @@ $('#track').innerHTML = [...tools,...tools].map(t=>`<div>${t}</div>`).join('');
 const menu = $('#menu'), mb = $('#menuBtn');
 mb.onclick = () => mb.setAttribute('aria-expanded', menu.classList.toggle('open'));
 menu.onclick = () => { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); };
+
+// project folders open a full-screen dialog (Esc closes natively)
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+  const d = document.getElementById(b.dataset.open); d.showModal(); d.scrollTop = 0;
+});
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 // theme
 if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
