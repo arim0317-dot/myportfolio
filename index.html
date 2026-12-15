@@ -128,6 +128,10 @@ html:has(.pd[open]){overflow:hidden}
 .contrib li{display:flex;gap:14px;align-items:baseline;background:rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.55}
 .tag{flex:none;min-width:96px;text-align:center;font-size:12px;font-weight:600;background:#fff;color:#0a0a0a;border-radius:999px;padding:4px 10px}
 .sec{margin-top:44px}
+.slides{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,460px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.slides a{scroll-snap-align:start;color:inherit;text-decoration:none}
+.slides img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:14px}
+.slides span{display:block;font-size:13px;opacity:.75;margin-top:8px}
 .alt{list-style:none;padding:0!important}
 .alt li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .alt li:last-child{border-bottom:0}
@@ -357,6 +361,16 @@ active_key <span class="k">VARCHAR</span>(50) <span class="k">AS</span> (
         </div>
       </div>
       <div class="box" style="margin-top:18px"><h4>한계와 다음 단계</h4><p>DB 테스트는 도커 없는 로컬에서 건너뜀 → SQL 변경은 로컬 테스트 DB로 직접 확인. 문서와 구현을 손으로 맞춤 → DDL과 실제 DB 차이를 자동 비교</p></div>
+      <h3 class="ptitle sec"><small>발표 장표</small>개인 · 팀 발표에서 고른 장표</h3>
+      <div class="slides">
+        <a href="slides/dg-3.webp" target="_blank" rel="noopener"><img src="slides/dg-3.webp" alt="개인 · 내가 맡은 데이터 구조 장표" loading="lazy"><span>개인 · 내가 맡은 데이터 구조</span></a>
+        <a href="slides/dg-4.webp" target="_blank" rel="noopener"><img src="slides/dg-4.webp" alt="개인 · 설계 코드와 대안 비교 장표" loading="lazy"><span>개인 · 설계 코드와 대안 비교</span></a>
+        <a href="slides/dg-6.webp" target="_blank" rel="noopener"><img src="slides/dg-6.webp" alt="개인 · 누락 판정이 빠지는 날 장표" loading="lazy"><span>개인 · 누락 판정이 빠지는 날</span></a>
+        <a href="slides/dg-7.webp" target="_blank" rel="noopener"><img src="slides/dg-7.webp" alt="개인 · 수정 코드와 대안 장표" loading="lazy"><span>개인 · 수정 코드와 대안</span></a>
+        <a href="slides/dg-8.webp" target="_blank" rel="noopener"><img src="slides/dg-8.webp" alt="개인 · 팀이 쓰는 문서와 데이터 장표" loading="lazy"><span>개인 · 팀이 쓰는 문서와 데이터</span></a>
+        <a href="slides/dgteam-15.webp" target="_blank" rel="noopener"><img src="slides/dgteam-15.webp" alt="팀 · 기술적 도전 장표" loading="lazy"><span>팀 · 기술적 도전</span></a>
+        <a href="slides/dgteam-5.webp" target="_blank" rel="noopener"><img src="slides/dgteam-5.webp" alt="팀 · 기존 서비스 조사 장표" loading="lazy"><span>팀 · 기존 서비스 조사</span></a>
+      </div>
     </div>
   </article>
   </dialog>
@@ -417,6 +431,18 @@ inquiryRepository.save(inquiry);</pre>
         </ul>
       </div>
       <div class="box" style="margin-top:18px"><h4>AI 코드를 고른 기준</h4><p>① 대안과 비교 → ② 실제 데이터 · 테스트로 확인 → ③ 안 맞으면 버림. CodeRabbit 리뷰가 찾은 숨긴 문의 수정 구멍도 이 과정으로 막음</p></div>
+      <h3 class="ptitle sec"><small>발표 장표</small>개인 · 팀 발표에서 고른 장표</h3>
+      <div class="slides">
+        <a href="slides/mb-2.webp" target="_blank" rel="noopener"><img src="slides/mb-2.webp" alt="개인 · 역할과 일하는 방식 장표" loading="lazy"><span>개인 · 역할과 일하는 방식</span></a>
+        <a href="slides/mb-3.webp" target="_blank" rel="noopener"><img src="slides/mb-3.webp" alt="개인 · DB 설계 결정 3가지 장표" loading="lazy"><span>개인 · DB 설계 결정 3가지</span></a>
+        <a href="slides/mb-4.webp" target="_blank" rel="noopener"><img src="slides/mb-4.webp" alt="개인 · 이어보기 디버깅 장표" loading="lazy"><span>개인 · 이어보기 디버깅</span></a>
+        <a href="slides/mb-5.webp" target="_blank" rel="noopener"><img src="slides/mb-5.webp" alt="개인 · 데이터가 많아지면? EXPLAIN 장표" loading="lazy"><span>개인 · 데이터가 많아지면? EXPLAIN</span></a>
+        <a href="slides/mb-6.webp" target="_blank" rel="noopener"><img src="slides/mb-6.webp" alt="개인 · 문의 동시 요청과 비관적 잠금 장표" loading="lazy"><span>개인 · 문의 동시 요청과 비관적 잠금</span></a>
+        <a href="slides/mb-7.webp" target="_blank" rel="noopener"><img src="slides/mb-7.webp" alt="개인 · 숨긴 문의 수정 구멍 장표" loading="lazy"><span>개인 · 숨긴 문의 수정 구멍</span></a>
+        <a href="slides/mbteam-5.webp" target="_blank" rel="noopener"><img src="slides/mbteam-5.webp" alt="팀 · Core Loop 장표" loading="lazy"><span>팀 · Core Loop</span></a>
+        <a href="slides/mbteam-6.webp" target="_blank" rel="noopener"><img src="slides/mbteam-6.webp" alt="팀 · 시스템 구조 장표" loading="lazy"><span>팀 · 시스템 구조</span></a>
+        <a href="slides/mbteam-8.webp" target="_blank" rel="noopener"><img src="slides/mbteam-8.webp" alt="팀 · 데이터 흐름 장표" loading="lazy"><span>팀 · 데이터 흐름</span></a>
+      </div>
     </div>
   </article>
   </dialog>
