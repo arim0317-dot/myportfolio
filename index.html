@@ -426,13 +426,17 @@ active_key <span class="k">VARCHAR</span>(50) <span class="k">AS</span> (
         <div class="box"><h4>정한 규칙과 이유</h4><ul class="alt"><li><b>1</b>목록도 data 안에 <span>화면이 응답을 한 가지 모양으로 풂</span></li><li><b>2</b>오류 코드 22개 · 문구는 정책 그대로 <span>화면마다 안내 문구가 달라지지 않음</span></li><li><b>3</b>목록의 전화번호는 뒤 4자리만 <span>개인정보 노출을 최소로 (NFR-SEC-003)</span></li><li><b>4</b>마지막 쪽을 넘으면 빈 목록 <span>오류 대신 items: [] 로 화면이 안 멈춤</span></li></ul><p style="margin-top:14px">구현이 바뀔 때마다 API 설계 문서(API 67개)를 맞춰, 화면과 서버가 같은 약속을 보게 했습니다.</p></div>
       </div>
       <div class="box" style="margin-top:44px"><h4>한계와 다음 단계</h4><p>DB 테스트는 도커 없는 로컬에서 건너뜀 → SQL 변경은 로컬 테스트 DB로 직접 확인. 문서와 구현을 손으로 맞춤 → DDL과 실제 DB 차이를 자동 비교</p></div>
-      <h3 class="ptitle sec"><small>발표 장표</small>개인 · 팀 발표에서 고른 장표</h3>
+      <h3 class="ptitle sec"><small>발표 장표</small>개인 발표 전체 + 팀 발표 일부</h3>
       <div class="slides">
+        <a href="slides/dg-1.webp" target="_blank" rel="noopener"><img src="slides/dg-1.webp" alt="개인 · 표지 장표" loading="lazy"><span>개인 · 표지</span></a>
+        <a href="slides/dg-2.webp" target="_blank" rel="noopener"><img src="slides/dg-2.webp" alt="개인 · 내가 맡은 범위 장표" loading="lazy"><span>개인 · 내가 맡은 범위</span></a>
         <a href="slides/dg-3.webp" target="_blank" rel="noopener"><img src="slides/dg-3.webp" alt="개인 · 내가 맡은 데이터 구조 장표" loading="lazy"><span>개인 · 내가 맡은 데이터 구조</span></a>
         <a href="slides/dg-4.webp" target="_blank" rel="noopener"><img src="slides/dg-4.webp" alt="개인 · 설계 코드와 대안 비교 장표" loading="lazy"><span>개인 · 설계 코드와 대안 비교</span></a>
+        <a href="slides/dg-5.webp" target="_blank" rel="noopener"><img src="slides/dg-5.webp" alt="개인 · API 계약 장표" loading="lazy"><span>개인 · API 계약</span></a>
         <a href="slides/dg-6.webp" target="_blank" rel="noopener"><img src="slides/dg-6.webp" alt="개인 · 누락 판정이 빠지는 날 장표" loading="lazy"><span>개인 · 누락 판정이 빠지는 날</span></a>
         <a href="slides/dg-7.webp" target="_blank" rel="noopener"><img src="slides/dg-7.webp" alt="개인 · 수정 코드와 대안 장표" loading="lazy"><span>개인 · 수정 코드와 대안</span></a>
         <a href="slides/dg-8.webp" target="_blank" rel="noopener"><img src="slides/dg-8.webp" alt="개인 · 팀이 쓰는 문서와 데이터 장표" loading="lazy"><span>개인 · 팀이 쓰는 문서와 데이터</span></a>
+        <a href="slides/dg-9.webp" target="_blank" rel="noopener"><img src="slides/dg-9.webp" alt="개인 · 한계와 다음 단계 장표" loading="lazy"><span>개인 · 한계와 다음 단계</span></a>
         <a href="slides/dgteam-15.webp" target="_blank" rel="noopener"><img src="slides/dgteam-15.webp" alt="팀 · 기술적 도전 장표" loading="lazy"><span>팀 · 기술적 도전</span></a>
         <a href="slides/dgteam-5.webp" target="_blank" rel="noopener"><img src="slides/dgteam-5.webp" alt="팀 · 기존 서비스 조사 장표" loading="lazy"><span>팀 · 기존 서비스 조사</span></a>
       </div>
@@ -519,14 +523,16 @@ inquiryRepository.save(inquiry);</pre>
         <div class="box"><h4>#71 이어보기가 처음부터?</h4><ul class="alt"><li><b>생각</b>이어보기를 누르면 <span>그 영상의 마지막 위치부터</span></li><li><b>실제</b>같은 강의의 다른 영상을 보고 오면 <span>앞 영상이 처음부터 재생</span></li><li><b>원인</b>Workbench로 조회 → 위치 칸이 강의당 1개 <span>영상 B의 위치가 영상 A를 덮어씀</span></li><li><b>수정</b>lesson_watch.position_seconds 추가 <span>회원 · 영상마다 1칸 → 저장된 위치부터 재생 확인</span></li></ul></div>
         <div class="box"><h4>#245 버튼을 숨겼는데?</h4><ul class="alt"><li><b>생각</b>숨긴 문의는 수정 버튼이 없으니 <span>못 고친다</span></li><li><b>실제</b>CodeRabbit 리뷰 지적 <span>화면을 거치지 않은 PATCH 요청은 그대로 통과</span></li><li><b>수정</b>Inquiry.change() 안에서 숨김이면 409 <span>서버가 거절 + 테스트 4개</span></li><li><b>이유</b>어느 경로로 고쳐도 이 메서드를 지남 <span>한 곳만 막으면 된다</span></li></ul></div>
       </div>
-      <h3 class="ptitle sec"><small>발표 장표</small>개인 · 팀 발표에서 고른 장표</h3>
+      <h3 class="ptitle sec"><small>발표 장표</small>개인 발표 전체 + 팀 발표 일부</h3>
       <div class="slides">
+        <a href="slides/mb-1.webp" target="_blank" rel="noopener"><img src="slides/mb-1.webp" alt="개인 · 표지 장표" loading="lazy"><span>개인 · 표지</span></a>
         <a href="slides/mb-2.webp" target="_blank" rel="noopener"><img src="slides/mb-2.webp" alt="개인 · 역할과 일하는 방식 장표" loading="lazy"><span>개인 · 역할과 일하는 방식</span></a>
         <a href="slides/mb-3.webp" target="_blank" rel="noopener"><img src="slides/mb-3.webp" alt="개인 · DB 설계 결정 3가지 장표" loading="lazy"><span>개인 · DB 설계 결정 3가지</span></a>
         <a href="slides/mb-4.webp" target="_blank" rel="noopener"><img src="slides/mb-4.webp" alt="개인 · 이어보기 디버깅 장표" loading="lazy"><span>개인 · 이어보기 디버깅</span></a>
         <a href="slides/mb-5.webp" target="_blank" rel="noopener"><img src="slides/mb-5.webp" alt="개인 · 데이터가 많아지면? EXPLAIN 장표" loading="lazy"><span>개인 · 데이터가 많아지면? EXPLAIN</span></a>
         <a href="slides/mb-6.webp" target="_blank" rel="noopener"><img src="slides/mb-6.webp" alt="개인 · 문의 동시 요청과 비관적 잠금 장표" loading="lazy"><span>개인 · 문의 동시 요청과 비관적 잠금</span></a>
         <a href="slides/mb-7.webp" target="_blank" rel="noopener"><img src="slides/mb-7.webp" alt="개인 · 숨긴 문의 수정 구멍 장표" loading="lazy"><span>개인 · 숨긴 문의 수정 구멍</span></a>
+        <a href="slides/mb-8.webp" target="_blank" rel="noopener"><img src="slides/mb-8.webp" alt="개인 · 정리와 AI 코드를 고른 기준 장표" loading="lazy"><span>개인 · 정리와 AI 코드를 고른 기준</span></a>
         <a href="slides/mbteam-5.webp" target="_blank" rel="noopener"><img src="slides/mbteam-5.webp" alt="팀 · Core Loop 장표" loading="lazy"><span>팀 · Core Loop</span></a>
         <a href="slides/mbteam-6.webp" target="_blank" rel="noopener"><img src="slides/mbteam-6.webp" alt="팀 · 시스템 구조 장표" loading="lazy"><span>팀 · 시스템 구조</span></a>
         <a href="slides/mbteam-8.webp" target="_blank" rel="noopener"><img src="slides/mbteam-8.webp" alt="팀 · 데이터 흐름 장표" loading="lazy"><span>팀 · 데이터 흐름</span></a>
